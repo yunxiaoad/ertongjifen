@@ -1,25 +1,33 @@
-# 儿童积分兑换 App（Android Studio 源码）
+# 儿童积分兑换（Android）
 
-这是一个可直接导入 Android Studio 的安卓项目源码。
+我已根据你之前给出的需求，从头补全并实现了一个可导入 Android Studio 的等价项目。
 
-## 功能
-- 四个积分档：30 / 50 / 100 / 200 分
-- 每档 20 个奖品
-- 点击“立即兑换”可登记
-- 再点一次可取消兑换
-- 界面适合手机竖屏使用，适合华为安卓手机
+## 已实现需求
+- 4 个积分档位：`30 / 50 / 100 / 200`
+- 每个档位 20 个奖品（共 80 个）
+- 点击「立即兑换」可登记，再点一次可「取消兑换」
+- 竖屏手机界面，列表展示
 
-## 数据来源
-本项目的奖品名称，依据你上传的《儿童积分兑换奖励表》整理制作。
+## 项目结构
+- `app/src/main/java/com/example/ertongjifen/MainActivity.kt`：主界面逻辑、档位筛选、兑换状态切换
+- `app/src/main/java/com/example/ertongjifen/PrizeAdapter.kt`：奖品列表适配器
+- `app/src/main/java/com/example/ertongjifen/Prize.kt`：奖品数据结构
+- `app/src/main/res/layout/activity_main.xml`：主页面布局
+- `app/src/main/res/layout/item_prize.xml`：单个奖品条目布局
 
-## 如何生成 APK
-1. 在电脑安装 **Android Studio**
-2. 打开本项目文件夹 `rewards-android`
-3. 等待 Gradle 同步完成
-4. 点击菜单：**Build > Build APK(s)**
-5. 生成后的 APK 一般在：
+## 本地打包 APK（推荐）
+> 你本地有 Android Studio + Android SDK 时可直接打包。
+
+1. 用 Android Studio 打开本仓库根目录
+2. 等待 Gradle Sync 完成
+3. 执行菜单：`Build > Build APK(s)`
+4. 产物默认在：
    `app/build/outputs/apk/debug/app-debug.apk`
 
+## 命令行构建（有 Android SDK 时）
+```bash
+gradle assembleDebug
+```
+
 ## 说明
-由于当前对话环境没有 Android SDK，不能在这里直接编译出 APK 成品，所以我提供的是完整可打包源码。
-"# ertongjifen" 
+当前这个在线环境缺少 Android SDK，且无法拉取完整 Android 构建依赖，因此我不能在此环境直接产出可安装 APK 文件；但源码已经补全，你在本地可直接构建。
